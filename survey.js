@@ -1,5 +1,11 @@
 "use strict";
 
+for (const image of document.querySelectorAll("img")) {
+  const hideMissingImage = () => { image.hidden = true; };
+  image.addEventListener("error", hideMissingImage);
+  if (image.complete && !image.naturalWidth) hideMissingImage();
+}
+
 const choices = {
   "schools": [
     "초등학교",
