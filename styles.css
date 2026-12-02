@@ -1,0 +1,54 @@
+:root{color-scheme:light;--ink:#292830;--muted:#61595f;--cream:#fbf5eb;--white:#fffdf9;--line:#e7dace;--plum:#563d68;--plum-dark:#422b55;--lavender:#f3eaf6;--accent:#9c4943}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;font-size:16px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.shell{width:min(920px,calc(100% - 44px));margin:32px auto 64px}
+.hero,.panel{border:1px solid var(--line);border-radius:26px;background:var(--white);overflow:hidden}
+.hero>img{display:block;width:100%;height:auto;background:#f6e9da}
+.hero-copy{padding:26px 36px 32px}
+.eyebrow{margin:0 0 8px;color:var(--plum);font-weight:800;letter-spacing:.035em}
+h1,h2,h3,p{margin-top:0}
+h1{margin-bottom:0;font-size:clamp(1.65rem,3.65vw,2.5rem);line-height:1.32;letter-spacing:-.045em}
+h2{margin:0 0 16px;font-size:1.5rem;line-height:1.3;letter-spacing:-.035em}
+h3{margin-bottom:8px;font-size:1.03rem}
+p,ul{margin-bottom:0}
+.panel{padding:27px 36px 30px;margin-top:20px}
+.sessions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sessions>div{padding:13px 16px;border-radius:13px;background:var(--lavender);display:grid;gap:2px}
+.sessions div:nth-child(2){background:#eaf1ec}
+.sessions span{color:var(--plum-dark);font-size:.89rem;font-weight:800}
+.sessions strong{font-size:1.05rem}
+.muted,.hint{color:var(--muted)}
+.muted{margin-top:10px}
+.notice-details{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px}
+ul{padding-left:1.2em}
+li+li{margin-top:3px}
+.caution{margin-top:20px;padding:13px 16px 16px;background:#faf0e4;border-radius:13px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.section-head h2{margin:0;padding:12px 0}
+.section-head img{display:block;width:92px;height:68px;object-fit:contain;mix-blend-mode:multiply}
+.question{min-width:0;margin:0 0 20px;padding:0;border:0}
+.question:last-child{margin-bottom:0}
+legend,.question>label,.extra-input label{font-weight:750;padding:0;line-height:1.5}
+.question>label{display:block}
+.required,.optional{display:inline-block;margin-left:4px;font-size:.78rem;white-space:nowrap;color:var(--accent);font-weight:750}
+.optional{color:var(--muted)}
+.hint{margin:5px 0 8px;font-size:.91rem;line-height:1.52}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.choices-wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.choice{min-height:43px;display:flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:.94rem;cursor:pointer}
+.choice:hover,.choice:has(:checked){background:var(--lavender);border-color:#9d80ab}
+.choice input{margin:0;flex:none;width:17px;height:17px;accent-color:var(--plum)}
+.input-pair{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+.input-pair .question{margin-bottom:20px}
+input[type=text],input[type=tel],textarea{width:100%;margin-top:8px;border:1px solid #cdbfc6;border-radius:10px;padding:10px 12px;background:#fff;color:inherit;font:inherit}
+input::placeholder{color:#6d656d}
+textarea{display:block;resize:vertical;min-height:90px}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #b47759;outline-offset:2px}
+.extra-input{margin-top:12px}
+.form-footer{text-align:center;margin-top:24px}
+button{min-height:51px;padding:10px 36px;border:0;border-radius:13px;background:var(--plum);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+button:hover{background:var(--plum-dark)}
+button:disabled{opacity:.68;cursor:wait}
+.status{padding:12px 14px;border-radius:11px;background:#f7ece7;color:#783d38;margin:0 0 12px}
+@media(max-width:620px){.shell{width:calc(100% - 24px);margin:12px auto 36px}.hero,.panel{border-radius:19px}.panel,.hero-copy{padding:19px 17px}.panel{margin-top:14px}.sessions,.notice-details,.input-pair{grid-template-columns:1fr;gap:10px}.input-pair{gap:0}.choices-wide{grid-template-columns:1fr}.section-head img{width:67px;height:53px}.form-footer button{width:100%}}
