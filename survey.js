@@ -157,3 +157,120 @@ form.addEventListener("submit", (event) => {
   submit.disabled = true;
   submit.textContent = "응답을 저장하고 있습니다…";
 });
+
+// 사전 설문의 공개 안내를 시트에서 갱신합니다.
+const workshopTitle = document.getElementById("workshop-title");
+const workshopDay1 = document.getElementById("workshop-day-1");
+const workshopDay2 = document.getElementById("workshop-day-2");
+const workshopInfoStatus = document.getElementById("workshop-info-status");
+const workshopSchedule = document.getElementById("workshop-schedule");
+const workshopScheduleList = document.getElementById("workshop-schedule-list");
+const workshopNotices = document.getElementById("workshop-notices");
+const workshopNoticeList = document.getElementById("workshop-notice-list");
+const defaultWorkshopTitle = workshopTitle.textContent;
+
+let nextInformationRequest = 0;
+let pendingInformationRequest = null;
+
+function replaceWorkshopList(section, list, rows, renderRow) {
+  const fragment = document.createDocumentFragment();
+  for (const row of rows) fragment.append(renderRow(row));
+  list.replaceChildren(fragment);
+  section.hidden = rows.length === 0;
+}
+
+function renderWorkshopInformation(data) {
+  if (typeof data.settings.title === "string") {
+    workshopTitle.textContent = data.settings.title || defaultWorkshopTitle;
+    document.title = workshopTitle.textContent + " · 사전 설문";
+  }
+  if (typeof data.settings.day1Time === "string") {
+    workshopDay1.textContent = data.settings.day1Time || "일정 미정";
+  }
+  if (typeof data.settings.day2Time === "string") {
+    workshopDay2.textContent = data.settings.day2Time || "일정 미정";
+  }
+
+  replaceWorkshopList(workshopSchedule, workshopScheduleList, data.schedule, (row) => {
+    const item = document.createElement("li");
+    const time = [row.start, row.end].filter(Boolean).join("~");
+    item.textContent = [row.session, time, row.type, row.content].filter(Boolean).join(" · ");
+    return item;
+  });
+
+  replaceWorkshopList(workshopNotices, workshopNoticeList, data.notices, (row) => {
+    const item = document.createElement("li");
+    const title = document.createElement(row.important ? "strong" : "span");
+    title.textContent = [row.date, row.title].filter(Boolean).join(" · ");
+    item.append(title);
+    if (row.content) {
+      const details = document.createElement("p");
+      details.textContent = row.content;
+      item.append(details);
+    }
+    return item;
+  });
+}
+
+function showWorkshopInformationError() {
+  workshopInfoStatus.textContent = "최신 연수 안내를 불러오지 못했습니다.";
+  workshopInfoStatus.hidden = false;
+}
+
+window.receiveWorkshopSurveyInfo = (data) => {
+  if (data && pendingInformationRequest && data.requestId === pendingInformationRequest.id) {
+    pendingInformationRequest.finish(data);
+  }
+};
+
+function refreshWorkshopInformation() {
+  if (document.hidden || pendingInformationRequest) return;
+  if (!window.SURVEY_ENDPOINT) {
+    showWorkshopInformationError();
+    return;
+  }
+
+  let url;
+  try {
+    url = new URL(window.SURVEY_ENDPOINT);
+  } catch (error) {
+    showWorkshopInformationError();
+    return;
+  }
+
+  const id = Date.now().toString(36) + "-" + (++nextInformationRequest);
+  url.searchParams.set("view", "surveyInfo");
+  url.searchParams.set("callback", "receiveWorkshopSurveyInfo");
+  url.searchParams.set("requestId", id);
+
+  // Apps Script의 공개 안내 응답을 외부 정적 페이지에서 불러옵니다.
+  const script = document.createElement("script");
+  script.src = url.href;
+
+  function finish(data) {
+    if (!pendingInformationRequest || pendingInformationRequest.id !== id) return;
+    window.clearTimeout(timeout);
+    pendingInformationRequest = null;
+    script.remove();
+
+    if (data && data.ok && data.settings && Array.isArray(data.schedule) && Array.isArray(data.notices)) {
+      renderWorkshopInformation(data);
+      workshopInfoStatus.hidden = true;
+    } else {
+      showWorkshopInformationError();
+    }
+  }
+
+  const timeout = window.setTimeout(() => finish(), 10000);
+  pendingInformationRequest = { id, finish };
+  script.addEventListener("error", () => finish());
+  script.addEventListener("load", () => finish());
+  document.head.append(script);
+}
+
+refreshWorkshopInformation();
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) refreshWorkshopInformation();
+});
+document.addEventListener("visibilitychange", refreshWorkshopInformation);
+window.setInterval(refreshWorkshopInformation, 15000);

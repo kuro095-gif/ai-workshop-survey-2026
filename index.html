@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#fbf5eb">
   <meta name="description" content="2026 생성형 AI 활용 웹 콘텐츠 바이브코딩 및 수정배포 역량 강화 연수 사전 설문">
   <title>웹 콘텐츠 바이브코딩 연수 · 사전 설문</title>
-  <link rel="stylesheet" href="./styles.css?v=20261202-2">
-  <script src="./config.js?v=20261202-2" defer></script>
-  <script src="./survey.js?v=20261202-2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261204-1">
+  <script src="./config.js?v=20261204-1" defer></script>
+  <script src="./survey.js?v=20261204-1" defer></script>
 </head>
 <body>
   <main class="shell">
@@ -16,17 +16,26 @@
       <img src="./assets/banner.jpg?v=20261202-3" alt="교무실에서 노트북을 살펴보며 서로 돕는 남녀 선생님 여섯 명" width="1536" height="550" fetchpriority="high">
       <div class="hero-copy">
         <p class="eyebrow">연수 신청 · 사전 설문</p>
-        <h1>2026. 생성형 AI 활용 웹 콘텐츠 바이브코딩 및 수정배포 역량 강화 연수</h1>
+        <h1 id="workshop-title">2026. 생성형 AI 활용 웹 콘텐츠 바이브코딩 및 수정배포 역량 강화 연수</h1>
       </div>
     </header>
 
     <section class="panel announcement" aria-label="연수 공지사항">
       <h2>연수 안내</h2>
       <div class="sessions">
-        <div><span>1차 · ChatGPT</span><strong>12월 8일(화) 19:00~21:00</strong></div>
-        <div><span>2차 · Claude</span><strong>12월 11일(금) 19:00~21:00</strong></div>
+        <div><span>1차 · ChatGPT</span><strong id="workshop-day-1">12월 8일(화) 19:00~21:00</strong></div>
+        <div><span>2차 · Claude</span><strong id="workshop-day-2">12월 11일(금) 19:00~21:00</strong></div>
       </div>
       <p class="muted">두 회차 모두 줌(Zoom)으로 진행합니다. 실습 내용은 같으며 사용하는 AI 도구가 회차별로 다릅니다.</p>
+      <p id="workshop-info-status" class="status workshop-info-status" role="status" hidden></p>
+      <section id="workshop-schedule" class="workshop-updates" aria-labelledby="workshop-schedule-title" hidden>
+        <h3 id="workshop-schedule-title">세부 일정</h3>
+        <ul id="workshop-schedule-list"></ul>
+      </section>
+      <section id="workshop-notices" class="workshop-updates" aria-labelledby="workshop-notices-title" hidden>
+        <h3 id="workshop-notices-title">공지사항</h3>
+        <ul id="workshop-notice-list"></ul>
+      </section>
       <aside class="material" aria-labelledby="material-title">
         <div>
           <h3 id="material-title">연수 전 준비 자료</h3>
@@ -67,6 +76,7 @@
     </section>
 
     <form id="survey" method="post" accept-charset="UTF-8">
+      <input type="hidden" name="submissionKind" value="workshopSurvey">
       <input type="hidden" id="submission-id" name="submissionId">
       <section class="panel" aria-labelledby="application-title">
         <header class="section-head">

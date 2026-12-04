@@ -60,3 +60,10 @@ button:disabled{opacity:.68;cursor:wait}
 .material a:focus-visible{outline:3px solid #b47759;outline-offset:2px}
 .material a span{font-size:.78em;white-space:nowrap}
 @media(max-width:620px){.material{align-items:stretch;flex-direction:column}.material a{justify-content:center}}
+
+.workshop-updates{margin-top:18px}
+.workshop-updates h3{margin:0 0 6px}
+.workshop-updates ul{margin:0;padding-left:1.3rem}
+.workshop-updates li+li{margin-top:6px}
+.workshop-updates p{margin:3px 0 0;white-space:pre-wrap}
+.workshop-info-status{margin-top:12px}
