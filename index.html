@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbf5eb">
-  <meta name="description" content="2026 생성형 AI 활용 웹 콘텐츠 바이브코딩 및 수정배포 역량 강화 연수 사전 설문">
-  <title>웹 콘텐츠 바이브코딩 연수 · 사전 설문</title>
-  <link rel="stylesheet" href="./styles.css?v=20261204-1">
-  <script src="./config.js?v=20261204-1" defer></script>
-  <script src="./survey.js?v=20261204-1" defer></script>
+  <meta name="description" content="[Math-AI 에디터스] 온라인 교육 웹진 플랫폼 제작 역량 강화 연수 신청 및 사전 설문">
+  <title>[Math-AI 에디터스] 온라인 교육 웹진 플랫폼 제작 역량 강화 연수 · 사전 설문</title>
+  <link rel="stylesheet" href="./styles.css?v=20261205-1">
+  <script src="./config.js?v=20261205-1" defer></script>
+  <script src="./survey.js?v=20261205-1" defer></script>
 </head>
 <body>
   <main class="shell">
@@ -16,17 +16,17 @@
       <img src="./assets/banner.jpg?v=20261202-3" alt="교무실에서 노트북을 살펴보며 서로 돕는 남녀 선생님 여섯 명" width="1536" height="550" fetchpriority="high">
       <div class="hero-copy">
         <p class="eyebrow">연수 신청 · 사전 설문</p>
-        <h1 id="workshop-title">2026. 생성형 AI 활용 웹 콘텐츠 바이브코딩 및 수정배포 역량 강화 연수</h1>
+        <h1 id="workshop-title">[Math-AI 에디터스] 온라인 교육 웹진 플랫폼 제작 역량 강화 연수</h1>
       </div>
     </header>
 
     <section class="panel announcement" aria-label="연수 공지사항">
       <h2>연수 안내</h2>
       <div class="sessions">
-        <div><span>1차 · ChatGPT</span><strong id="workshop-day-1">12월 8일(화) 19:00~21:00</strong></div>
-        <div><span>2차 · Claude</span><strong id="workshop-day-2">12월 11일(금) 19:00~21:00</strong></div>
+        <div><span>1차</span><strong id="workshop-day-1">12월 8일(화) 19:00~21:00 · ChatGPT 중심 시연</strong></div>
+        <div><span>2차</span><strong id="workshop-day-2">12월 11일(금) 19:00~21:00 · Claude 중심 시연</strong></div>
       </div>
-      <p class="muted">두 회차 모두 줌(Zoom)으로 진행합니다. 실습 내용은 같으며 사용하는 AI 도구가 회차별로 다릅니다.</p>
+      <p id="workshop-format" class="muted">실시간 Zoom · 양일 동일 커리큘럼 · ChatGPT 또는 Claude 자유 선택</p>
       <p id="workshop-info-status" class="status workshop-info-status" role="status" hidden></p>
       <section id="workshop-schedule" class="workshop-updates" aria-labelledby="workshop-schedule-title" hidden>
         <h3 id="workshop-schedule-title">세부 일정</h3>
@@ -39,25 +39,29 @@
       <aside class="material" aria-labelledby="material-title">
         <div>
           <h3 id="material-title">연수 전 준비 자료</h3>
-          <p>Google 계정으로 GitHub에 가입하는 6단계를 연수 전에 확인해 주세요.</p>
+          <p>구글 계정과 편한 AI 도구를 준비해 주세요. 실습 자료와 작품 공유 게시판은 연수 허브에서 확인할 수 있습니다.</p>
         </div>
-        <a href="./materials/github-signup-guide.pptx" download="GitHub-Signup-Guide.pptx">GitHub 가입 안내 다운로드 <span>(PPTX)</span></a>
+        <a href="https://kuro095-gif.github.io/zoom-hub/" target="_blank" rel="noopener">연수 자료·작품 공유 허브</a>
       </aside>
       <div class="notice-details">
         <section>
           <h3>강의 개요</h3>
-          <p>생성형 AI에 원하는 기능을 설명해 수업용 웹 콘텐츠를 만드는 바이브코딩 실습입니다. 영어 문장 배열 활동을 제작하고 GitHub Pages로 배포한 뒤, 문항을 수정해 다시 게시합니다. 코딩 경험이 없는 선생님도 단계별로 따라 하실 수 있습니다.</p>
+          <p id="workshop-overview">구글 시트에 담긴 수학 문제를 바탕으로 ChatGPT 또는 Claude와 함께 수학 게임을 만듭니다. Google Apps Script에서 웹앱을 배포하고 서로의 작품을 체험한 뒤, 디자인·문제·피드백 등을 수정해 다시 배포합니다. 코딩 경험이 없는 선생님도 공통 프롬프트와 단계별 안내에 따라 실습할 수 있습니다.</p>
         </section>
         <section>
           <h3>준비물</h3>
-          <ul>
-            <li>1차는 ChatGPT, 2차는 Claude 계정 (무료 계정으로 실습 가능)</li>
-            <li>GitHub 계정</li>
+          <ul id="workshop-preparation">
+            <li>ChatGPT 또는 Claude 계정 (양일 자유 선택, 무료 이용 가능)</li>
+            <li>구글 계정 (구글 시트·Apps Script 실습)</li>
             <li>PC 또는 노트북 (큰 모니터 사용 가능 시 권장)</li>
             <li>스피커와 마이크 권장 (기기에 내장된 장치 사용 가능)</li>
           </ul>
         </section>
       </div>
+      <details class="optional-material">
+        <summary>선택 심화 · GitHub 가입 안내</summary>
+        <p>GitHub는 필수 준비물이 아닙니다. 시간이 남거나 추가로 도전하고 싶은 분은 <a href="./materials/github-signup-guide.pptx" download="GitHub-Signup-Guide.pptx">가입 안내 PPTX</a>를 참고하세요.</p>
+      </details>
       <section class="caution">
         <h3>유의 사항</h3>
         <ul>
@@ -71,7 +75,7 @@
           <h3 id="contact-title">연수 문의</h3>
           <p>궁금한 점은 kuro095@gmail.com으로 보내 주세요.</p>
         </div>
-        <a href="mailto:kuro095@gmail.com?subject=%5B%EC%97%B0%EC%88%98%20%EB%AC%B8%EC%9D%98%5D%20%EC%83%9D%EC%84%B1%ED%98%95%20AI%20%EC%9B%B9%20%EC%BD%98%ED%85%90%EC%B8%A0%20%EB%B0%94%EC%9D%B4%EB%B8%8C%EC%BD%94%EB%94%A9%20%EC%97%B0%EC%88%98">이메일로 문의하기</a>
+        <a href="mailto:kuro095@gmail.com?subject=%5B%EC%97%B0%EC%88%98%20%EB%AC%B8%EC%9D%98%5D%20%5BMath-AI%20%EC%97%90%EB%94%94%ED%84%B0%EC%8A%A4%5D%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EA%B5%90%EC%9C%A1%20%EC%9B%B9%EC%A7%84%20%ED%94%8C%EB%9E%AB%ED%8F%BC%20%EC%A0%9C%EC%9E%91%20%EC%97%AD%EB%9F%89%20%EA%B0%95%ED%99%94%20%EC%97%B0%EC%88%98">이메일로 문의하기</a>
       </aside>
     </section>
 
@@ -153,7 +157,7 @@
           </div>
           <div class="question">
             <label for="request">10. 강의 진행 방식이나 제공 자료에 바라는 점이 있나요? <span class="optional">선택</span></label>
-            <p id="request-hint" class="hint">예시 · 처음이라 한 단계씩 천천히 진행해 주세요. GitHub에 파일을 올리는 과정과 연수 후 따라 할 수 있는 매뉴얼이 필요해요.</p>
+            <p id="request-hint" class="hint">예시 · 처음이라 한 단계씩 천천히 진행해 주세요. Apps Script에 코드를 넣고 배포·수정·재배포하는 과정과 연수 후 따라 할 수 있는 매뉴얼이 필요해요.</p>
             <textarea id="request" name="request" maxlength="1500" aria-describedby="request-hint"></textarea>
           </div>
           <div class="question">
@@ -165,7 +169,7 @@
 
         <div class="form-footer">
           <p id="form-status" class="status" role="status" hidden></p>
-          <button id="submit-button" type="submit">설문 제출</button>
+          <button id="submit-button" type="submit" disabled>설문 제출</button>
         </div>
       </div>
     </form>

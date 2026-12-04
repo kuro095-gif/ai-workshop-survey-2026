@@ -52,6 +52,7 @@ const submit = document.getElementById("submit-button");
 const status = document.getElementById("form-status");
 const phone = document.getElementById("phone");
 const submissionId = document.getElementById("submission-id");
+let surveyReady = false;
 
 function renderChoices(containerId, name, values, type) {
   const container = document.getElementById(containerId);
@@ -88,6 +89,7 @@ function updateConsent() {
     for (const field of section.querySelectorAll("input, textarea, button")) field.disabled = !enabled;
   }
   updateOther();
+  submit.disabled = !enabled || !surveyReady;
 }
 
 function updateOther() {
@@ -124,7 +126,7 @@ function showError(message, field) {
 function restoreForm() {
   updateConsent();
   submit.textContent = "설문 제출";
-  if (!surveyFields.hidden) submit.disabled = false;
+  submit.disabled = surveyFields.hidden || !surveyReady;
 }
 window.addEventListener("pageshow", restoreForm);
 restoreForm();
@@ -144,9 +146,9 @@ form.addEventListener("submit", (event) => {
     showError("선택이 필요한 항목에 답해 주세요.", target);
     return;
   }
-  if (!endpoint) {
+  if (!endpoint || !surveyReady) {
     event.preventDefault();
-    showError("아직 응답 접수가 열리지 않았습니다. 잠시 후 다시 시도해 주세요.");
+    showError("접수 연결을 확인하고 있습니다. 잠시 후 다시 시도하거나 이메일로 문의해 주세요.");
     return;
   }
   form.action = endpoint;
@@ -168,6 +170,9 @@ const workshopScheduleList = document.getElementById("workshop-schedule-list");
 const workshopNotices = document.getElementById("workshop-notices");
 const workshopNoticeList = document.getElementById("workshop-notice-list");
 const defaultWorkshopTitle = workshopTitle.textContent;
+const workshopFormat = document.getElementById("workshop-format");
+const workshopOverview = document.getElementById("workshop-overview");
+const workshopPreparation = document.getElementById("workshop-preparation");
 
 let nextInformationRequest = 0;
 let pendingInformationRequest = null;
@@ -180,6 +185,10 @@ function replaceWorkshopList(section, list, rows, renderRow) {
 }
 
 function renderWorkshopInformation(data) {
+  if (typeof data.settings.format === "string" && data.settings.format) workshopFormat.textContent = data.settings.format;
+  if (typeof data.settings.overview === "string" && data.settings.overview) workshopOverview.textContent = data.settings.overview;
+  const preparation = Array.isArray(data.settings.preparation) ? data.settings.preparation.filter(x => typeof x === "string" && x.trim()) : [];
+  if (preparation.length) workshopPreparation.replaceChildren(...preparation.map(value => { const li = document.createElement("li"); li.textContent = value; return li; }));
   if (typeof data.settings.title === "string") {
     workshopTitle.textContent = data.settings.title || defaultWorkshopTitle;
     document.title = workshopTitle.textContent + " · 사전 설문";
@@ -213,7 +222,7 @@ function renderWorkshopInformation(data) {
 }
 
 function showWorkshopInformationError() {
-  workshopInfoStatus.textContent = "최신 연수 안내를 불러오지 못했습니다.";
+  workshopInfoStatus.textContent = surveyReady ? "최신 안내 갱신이 지연되고 있습니다. 잠시 후 자동으로 다시 확인합니다." : "접수 연결을 확인하지 못했습니다. 잠시 후 다시 시도하거나 이메일로 문의해 주세요.";
   workshopInfoStatus.hidden = false;
 }
 
@@ -253,7 +262,9 @@ function refreshWorkshopInformation() {
     pendingInformationRequest = null;
     script.remove();
 
-    if (data && data.ok && data.settings && Array.isArray(data.schedule) && Array.isArray(data.notices)) {
+    if (data && data.ok && data.surveyReady === true && data.settings && Array.isArray(data.schedule) && Array.isArray(data.notices)) {
+      surveyReady = true;
+      restoreForm();
       renderWorkshopInformation(data);
       workshopInfoStatus.hidden = true;
     } else {
@@ -261,7 +272,7 @@ function refreshWorkshopInformation() {
     }
   }
 
-  const timeout = window.setTimeout(() => finish(), 10000);
+  const timeout = window.setTimeout(() => finish(), 20000);
   pendingInformationRequest = { id, finish };
   script.addEventListener("error", () => finish());
   script.addEventListener("load", () => finish());

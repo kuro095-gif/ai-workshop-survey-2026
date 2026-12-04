@@ -67,3 +67,8 @@ button:disabled{opacity:.68;cursor:wait}
 .workshop-updates li+li{margin-top:6px}
 .workshop-updates p{margin:3px 0 0;white-space:pre-wrap}
 .workshop-info-status{margin-top:12px}
+
+.optional-material{margin-top:18px;padding:12px 15px;border:1px solid var(--line);border-radius:12px;font-size:.93rem;color:var(--muted)}
+.optional-material summary{cursor:pointer;font-weight:750;color:var(--plum-dark)}
+.optional-material p{margin-top:8px}
+.optional-material a{color:var(--plum);font-weight:750}
