@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#fbf5eb">
   <meta name="description" content="[Math-AI 에디터스] 온라인 교육 웹진 플랫폼 제작 역량 강화 연수 신청 및 사전 설문">
   <title>[Math-AI 에디터스] 온라인 교육 웹진 플랫폼 제작 역량 강화 연수 · 사전 설문</title>
-  <link rel="stylesheet" href="./styles.css?v=20261205-1">
-  <script src="./config.js?v=20261205-1" defer></script>
-  <script src="./survey.js?v=20261205-1" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261205-design2">
+  <script src="./config.js?v=20261205-design2" defer></script>
+  <script src="./survey.js?v=20261205-design2" defer></script>
 </head>
 <body>
   <main class="shell">
@@ -20,71 +20,69 @@
       </div>
     </header>
 
-    <section class="panel announcement" aria-label="연수 공지사항">
-      <h2>연수 안내</h2>
+    <section class="panel announcement" aria-label="연수 안내">
+      <div class="section-intro">
+        <div><p class="section-kicker">01 · WORKSHOP</p><h2>두 시간, 나만의 웹앱을 만드는 경험</h2></div>
+        <a class="text-link" href="#application-title">연수 신청하기 <span aria-hidden="true">↗</span></a>
+      </div>
+      <p id="workshop-format" class="format-note">실시간 Zoom · 양일 동일 커리큘럼 · ChatGPT 또는 Claude 자유 선택</p>
       <div class="sessions">
-        <div><span>1차</span><strong id="workshop-day-1">12월 8일(화) 19:00~21:00 · ChatGPT 중심 시연</strong></div>
-        <div><span>2차</span><strong id="workshop-day-2">12월 11일(금) 19:00~21:00 · Claude 중심 시연</strong></div>
+        <article class="session-card"><span class="session-tag">1차 · 화요일</span><strong id="workshop-day-1">12월 8일(화) 19:00~21:00</strong><span class="session-tool">ChatGPT 중심 시연</span></article>
+        <article class="session-card"><span class="session-tag">2차 · 금요일</span><strong id="workshop-day-2">12월 11일(금) 19:00~21:00</strong><span class="session-tool">Claude 중심 시연</span></article>
       </div>
-      <p id="workshop-format" class="muted">실시간 Zoom · 양일 동일 커리큘럼 · ChatGPT 또는 Claude 자유 선택</p>
+      <div class="overview-block">
+        <h3>이런 과정을 함께 경험해요</h3>
+        <div class="learning-steps">
+          <article><span class="step-number">01</span><h4>AI와 만들기</h4><p>구글 시트의 수학 문제로<br>나만의 게임을 만들어요.</p></article>
+          <article><span class="step-number">02</span><h4>배포하고 체험하기</h4><p>Apps Script로 공개하고<br>서로의 작품을 실행해요.</p></article>
+          <article><span class="step-number">03</span><h4>수정하고 다시 나누기</h4><p>디자인과 기능을 고쳐<br>더 나은 웹앱으로 완성해요.</p></article>
+        </div>
+        <details class="overview-detail"><summary>전체 강의 개요 보기</summary><p id="workshop-overview">구글 시트의 수학 문제를 바탕으로 ChatGPT 또는 Claude와 함께 웹앱을 만들고, Apps Script에서 배포·체험·수정·재배포합니다. 양일 모두 무료 환경을 기준으로 진행하며 GitHub는 선택 심화입니다.</p></details>
+      </div>
       <p id="workshop-info-status" class="status workshop-info-status" role="status" hidden></p>
-      <section id="workshop-schedule" class="workshop-updates" aria-labelledby="workshop-schedule-title" hidden>
-        <h3 id="workshop-schedule-title">세부 일정</h3>
-        <ul id="workshop-schedule-list"></ul>
-      </section>
-      <section id="workshop-notices" class="workshop-updates" aria-labelledby="workshop-notices-title" hidden>
-        <h3 id="workshop-notices-title">공지사항</h3>
-        <ul id="workshop-notice-list"></ul>
-      </section>
-      <aside class="material" aria-labelledby="material-title">
-        <div>
-          <h3 id="material-title">연수 전 준비 자료</h3>
-          <p>구글 계정과 편한 AI 도구를 준비해 주세요. 실습 자료와 작품 공유 게시판은 연수 허브에서 확인할 수 있습니다.</p>
-        </div>
-        <a href="https://kuro095-gif.github.io/zoom-hub/" target="_blank" rel="noopener">연수 자료·작품 공유 허브</a>
-      </aside>
-      <div class="notice-details">
-        <section>
-          <h3>강의 개요</h3>
-          <p id="workshop-overview">구글 시트에 담긴 수학 문제를 바탕으로 ChatGPT 또는 Claude와 함께 수학 게임을 만듭니다. Google Apps Script에서 웹앱을 배포하고 서로의 작품을 체험한 뒤, 디자인·문제·피드백 등을 수정해 다시 배포합니다. 코딩 경험이 없는 선생님도 공통 프롬프트와 단계별 안내에 따라 실습할 수 있습니다.</p>
-        </section>
-        <section>
-          <h3>준비물</h3>
-          <ul id="workshop-preparation">
-            <li>ChatGPT 또는 Claude 계정 (양일 자유 선택, 무료 이용 가능)</li>
-            <li>구글 계정 (구글 시트·Apps Script 실습)</li>
-            <li>PC 또는 노트북 (큰 모니터 사용 가능 시 권장)</li>
-            <li>스피커와 마이크 권장 (기기에 내장된 장치 사용 가능)</li>
-          </ul>
-        </section>
-      </div>
-      <details class="optional-material">
-        <summary>선택 심화 · GitHub 가입 안내</summary>
-        <p>GitHub는 필수 준비물이 아닙니다. 시간이 남거나 추가로 도전하고 싶은 분은 <a href="./materials/github-signup-guide.pptx" download="GitHub-Signup-Guide.pptx">가입 안내 PPTX</a>를 참고하세요.</p>
-      </details>
-      <section class="caution">
-        <h3>유의 사항</h3>
-        <ul>
-          <li>사전 설문 응답에 따라 강의 난이도와 세부 내용이 일부 조정될 수 있습니다.</li>
-          <li>강사의 실시간 화면 공유 시연과 동영상 재생을 병행합니다.</li>
-          <li>강사의 공유 화면과 강의 내용은 녹화하여 추후 공개할 예정입니다.</li>
-        </ul>
-      </section>
-      <aside class="material" aria-labelledby="contact-title">
-        <div>
-          <h3 id="contact-title">연수 문의</h3>
-          <p>궁금한 점은 kuro095@gmail.com으로 보내 주세요.</p>
-        </div>
-        <a href="mailto:kuro095@gmail.com?subject=%5B%EC%97%B0%EC%88%98%20%EB%AC%B8%EC%9D%98%5D%20%5BMath-AI%20%EC%97%90%EB%94%94%ED%84%B0%EC%8A%A4%5D%20%EC%98%A8%EB%9D%BC%EC%9D%B8%20%EA%B5%90%EC%9C%A1%20%EC%9B%B9%EC%A7%84%20%ED%94%8C%EB%9E%AB%ED%8F%BC%20%EC%A0%9C%EC%9E%91%20%EC%97%AD%EB%9F%89%20%EA%B0%95%ED%99%94%20%EC%97%B0%EC%88%98">이메일로 문의하기</a>
-      </aside>
     </section>
+
+    <section id="workshop-schedule" class="panel schedule-panel" aria-labelledby="workshop-schedule-title" hidden>
+      <div class="section-intro">
+        <div><p class="section-kicker">02 · PROGRAM</p><h2 id="workshop-schedule-title">두 시간의 실습 흐름</h2></div>
+        <span class="small-note">19:00–21:00 · 양일 동일 구성</span>
+      </div>
+      <div id="workshop-schedule-tabs" class="schedule-tabs" role="tablist" aria-label="회차별 일정"></div>
+      <div id="workshop-schedule-list" class="schedule-timeline" role="tabpanel" tabindex="0"></div>
+    </section>
+
+    <section class="panel preparation-panel" aria-labelledby="preparation-title">
+      <div class="section-intro">
+        <div><p class="section-kicker">03 · GET READY</p><h2 id="preparation-title">시작 전, 이것만 준비해 주세요</h2></div>
+        <span id="preparation-count" class="prep-count" aria-live="polite">0 / 4 준비 완료</span>
+      </div>
+      <div id="workshop-preparation" class="preparation-grid">
+        <label class="prep-card"><input type="checkbox"><span><strong>ChatGPT 또는 Claude 계정</strong><small>양일 자유 선택 · 무료 이용 가능</small></span></label>
+        <label class="prep-card"><input type="checkbox"><span><strong>구글 계정</strong><small>구글 시트·Apps Script 실습</small></span></label>
+        <label class="prep-card"><input type="checkbox"><span><strong>PC 또는 노트북</strong><small>큰 모니터 사용을 권장해요</small></span></label>
+        <label class="prep-card"><input type="checkbox"><span><strong>스피커·마이크</strong><small>기기에 내장된 장치도 괜찮아요</small></span></label>
+      </div>
+      <details class="optional-material"><summary>더 도전하고 싶은 분을 위한 GitHub 안내 <span>선택 심화</span></summary><p>GitHub 계정은 필수가 아닙니다. 시간이 남거나 추가로 도전하고 싶은 분은 <a href="./materials/github-signup-guide.pptx" download="GitHub-Signup-Guide.pptx">GitHub 가입 안내 PPTX</a>를 참고해 주세요.</p></details>
+    </section>
+
+    <section id="workshop-notices" class="panel notices-panel" aria-labelledby="workshop-notice-title" hidden>
+      <div class="section-intro"><div><p class="section-kicker">04 · NOTICE</p><h2 id="workshop-notice-title">참여 전에 알아두세요</h2></div></div>
+      <div id="workshop-notice-list" class="notice-grid"></div>
+      <details class="recording-note"><summary>강의 진행 및 녹화 안내</summary><ul><li>사전 설문 응답에 따라 강의 난이도와 세부 내용이 일부 조정될 수 있습니다.</li><li>실시간 화면 공유 시연과 동영상 재생을 병행합니다.</li><li>강사의 공유 화면과 강의 내용은 녹화하여 추후 공개할 예정입니다.</li></ul></details>
+    </section>
+
+    <div class="support-grid">
+      <aside class="support-card" aria-labelledby="material-title"><span class="support-label">자료와 작품 공유</span><h3 id="material-title">함께 만든 작품을 나눠요</h3><p>실습 자료와 작품 공유 게시판을<br>연수 허브에서 만나보세요.</p><a class="support-link" href="https://kuro095-gif.github.io/zoom-hub/" target="_blank" rel="noopener">연수 허브 열기 <span aria-hidden="true">↗</span></a></aside>
+      <aside class="support-card contact-card" aria-labelledby="contact-title"><span class="support-label">궁금한 점이 있나요?</span><h3 id="contact-title">편하게 문의해 주세요</h3><p>준비 과정에서 막히는 부분이 있다면<br>kuro095@gmail.com으로 보내 주세요.</p><a class="support-link" href="mailto:kuro095@gmail.com?subject=%5B%EC%97%B0%EC%88%98%20%EB%AC%B8%EC%9D%98%5D%20Math-AI">이메일로 문의하기 <span aria-hidden="true">↗</span></a></aside>
+    </div>
+    <div class="application-intro"><p class="section-kicker">JOIN THE WORKSHOP</p><h2>이제, 함께 시작해 볼까요?</h2><p>신청 정보와 AI 사용 경험을 알려 주세요.<br>응답을 바탕으로 더 알맞은 연수를 준비하겠습니다.</p></div>
 
     <form id="survey" method="post" accept-charset="UTF-8">
       <input type="hidden" name="submissionKind" value="workshopSurvey">
       <input type="hidden" id="submission-id" name="submissionId">
       <section class="panel" aria-labelledby="application-title">
         <header class="section-head">
-          <h2 id="application-title">신청 정보</h2>
+          <h2 id="application-title">신청 정보 <span class="form-step">1 / 3</span></h2>
           <img src="./assets/typing.jpg?v=20261202-3" alt="" width="345" height="362" loading="lazy">
         </header>
         <fieldset class="question">
@@ -122,7 +120,7 @@
       <div id="survey-fields" hidden>
         <section class="panel" aria-labelledby="experience-title">
           <header class="section-head">
-            <h2 id="experience-title">AI 사용 경험</h2>
+            <h2 id="experience-title">AI 사용 경험 <span class="form-step">2 / 3</span></h2>
             <img src="./assets/screen.jpg?v=20261202-3" alt="" width="408" height="360" loading="lazy">
           </header>
           <fieldset class="question">
@@ -147,7 +145,7 @@
 
         <section class="panel" aria-labelledby="expectations-title">
           <header class="section-head">
-            <h2 id="expectations-title">연수에 바라는 점</h2>
+            <h2 id="expectations-title">연수에 바라는 점 <span class="form-step">3 / 3</span></h2>
             <img src="./assets/notebook.jpg?v=20261202-3" alt="" width="353" height="360" loading="lazy">
           </header>
           <div class="question">

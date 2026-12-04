@@ -177,48 +177,124 @@ const workshopPreparation = document.getElementById("workshop-preparation");
 let nextInformationRequest = 0;
 let pendingInformationRequest = null;
 
-function replaceWorkshopList(section, list, rows, renderRow) {
-  const fragment = document.createDocumentFragment();
-  for (const row of rows) fragment.append(renderRow(row));
-  list.replaceChildren(fragment);
-  section.hidden = rows.length === 0;
+const scheduleTabs = document.getElementById("workshop-schedule-tabs");
+let scheduleSessions = [];
+let selectedSchedule = "";
+let scheduleSignature = "";
+let noticesSignature = "";
+let preparationSignature = "";
+
+function updatePreparationCount() {
+  const fields = [...workshopPreparation.querySelectorAll('input[type="checkbox"]')];
+  document.getElementById("preparation-count").textContent = fields.filter(x => x.checked).length + " / " + fields.length + " 준비 완료";
+}
+workshopPreparation.addEventListener("change", updatePreparationCount);
+
+function renderPreparation(values) {
+  if (!values.length || preparationSignature === JSON.stringify(values)) return;
+  const initial = !preparationSignature;
+  preparationSignature = JSON.stringify(values);
+  const checkedIndexes = new Set([...workshopPreparation.querySelectorAll("input")].flatMap((x,i) => x.checked ? [i] : []));
+  const checked = new Set([...workshopPreparation.querySelectorAll("label")].filter(x => x.querySelector("input").checked).map(x => x.dataset.value || x.textContent.trim()));
+  workshopPreparation.replaceChildren(...values.map((value,index) => {
+    const label = document.createElement("label");
+    label.className = "prep-card"; label.dataset.value = value;
+    const input = document.createElement("input"); input.type = "checkbox"; input.checked = checked.has(value) || (initial && checkedIndexes.has(index));
+    const body = document.createElement("span");
+    const title = document.createElement("strong");
+    const detail = document.createElement("small");
+    const parts = value.match(/^(.*?)\s*\((.*)\)\s*$/);
+    title.textContent = parts ? parts[1] : value;
+    if (parts) detail.textContent = parts[2];
+    body.append(title); if (parts) body.append(detail);
+    label.append(input, body); return label;
+  }));
+  updatePreparationCount();
 }
 
+function renderSelectedSchedule() {
+  const index = scheduleSessions.findIndex(group => group.session === selectedSchedule);
+  const group = scheduleSessions[index];
+  if (!group) return;
+  [...scheduleTabs.children].forEach((tab,i) => {
+    tab.setAttribute("aria-selected", String(i === index));
+    tab.tabIndex = i === index ? 0 : -1;
+  });
+  workshopScheduleList.setAttribute("aria-labelledby", "schedule-tab-" + index);
+  workshopScheduleList.replaceChildren(...group.rows.map(row => {
+    const item = document.createElement("article");
+    item.className = "timeline-row" + (/휴식/.test(row.type) ? " is-break" : "");
+    const clock = document.createElement("div"); clock.className = "timeline-time";
+    const from = document.createElement("time"); from.textContent = row.start || "";
+    const to = document.createElement("span"); to.textContent = row.end ? "– " + row.end : "";
+    clock.append(from,to);
+    const body = document.createElement("div"); body.className = "timeline-content";
+    const heading = document.createElement("div"); heading.className = "timeline-heading";
+    const title = document.createElement("h3"); title.textContent = row.type || "실습";
+    heading.append(title);
+    const minutes = time => { const parts = String(time).split(":").map(Number); return parts.length === 2 && parts.every(Number.isFinite) ? parts[0] * 60 + parts[1] : NaN; };
+    const duration = minutes(row.end) - minutes(row.start);
+    if (duration > 0 && duration < 240) { const badge = document.createElement("span"); badge.className = "duration"; badge.textContent = duration + "분"; heading.append(badge); }
+    const details = document.createElement("p"); details.textContent = row.content || "";
+    body.append(heading,details); item.append(clock,body); return item;
+  }));
+}
+function renderSchedule(rows) {
+  workshopSchedule.hidden = rows.length === 0;
+  const signature = JSON.stringify(rows);
+  if (signature === scheduleSignature) return;
+  scheduleSignature = signature;
+  const groups = new Map();
+  for (const row of rows) { const session = row.session || "공통"; if (!groups.has(session)) groups.set(session,[]); groups.get(session).push(row); }
+  scheduleSessions = [...groups].map(([session,rows]) => ({session,rows}));
+  if (!groups.has(selectedSchedule)) selectedSchedule = scheduleSessions[0]?.session || "";
+  scheduleTabs.replaceChildren(...scheduleSessions.map((group,i) => {
+    const button = document.createElement("button"); button.type = "button";
+    button.id = "schedule-tab-" + i; button.setAttribute("role","tab");
+    button.setAttribute("aria-controls","workshop-schedule-list");
+    button.textContent = group.session.replace(/일차/g,"차");
+    button.addEventListener("click",() => { selectedSchedule = group.session; renderSelectedSchedule(); });
+    button.addEventListener("keydown",event => {
+      const tabs = [...scheduleTabs.children];
+      let next;
+      if (event.key === "ArrowRight") next = (i + 1) % tabs.length;
+      if (event.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = tabs.length - 1;
+      if (next !== undefined) { event.preventDefault(); tabs[next].click(); tabs[next].focus(); }
+    });
+    return button;
+  }));
+  renderSelectedSchedule();
+}
+function renderNotices(rows) {
+  workshopNotices.hidden = rows.length === 0;
+  if (noticesSignature === JSON.stringify(rows)) return;
+  noticesSignature = JSON.stringify(rows);
+  workshopNoticeList.replaceChildren(...rows.map(row => {
+    const card = document.createElement("article"); card.className = "notice-card" + (row.important ? " is-important" : "");
+    const meta = document.createElement("div"); meta.className = "notice-meta";
+    const label = document.createElement("span"); label.textContent = row.important ? "꼭 확인해 주세요" : "안내";
+    const date = document.createElement("time"); date.textContent = row.date || ""; meta.append(label,date);
+    const heading = document.createElement("h3"); heading.textContent = row.title || "연수 안내";
+    const content = document.createElement("p"); content.textContent = row.content || "";
+    card.append(meta,heading,content); return card;
+  }));
+}
 function renderWorkshopInformation(data) {
   if (typeof data.settings.format === "string" && data.settings.format) workshopFormat.textContent = data.settings.format;
   if (typeof data.settings.overview === "string" && data.settings.overview) workshopOverview.textContent = data.settings.overview;
   const preparation = Array.isArray(data.settings.preparation) ? data.settings.preparation.filter(x => typeof x === "string" && x.trim()) : [];
-  if (preparation.length) workshopPreparation.replaceChildren(...preparation.map(value => { const li = document.createElement("li"); li.textContent = value; return li; }));
+  renderPreparation(preparation);
   if (typeof data.settings.title === "string") {
     workshopTitle.textContent = data.settings.title || defaultWorkshopTitle;
     document.title = workshopTitle.textContent + " · 사전 설문";
   }
-  if (typeof data.settings.day1Time === "string") {
-    workshopDay1.textContent = data.settings.day1Time || "일정 미정";
+  for (const [element,value] of [[workshopDay1,data.settings.day1Time],[workshopDay2,data.settings.day2Time]]) {
+    if (typeof value === "string" && value) element.textContent = value.split(" · ")[0];
   }
-  if (typeof data.settings.day2Time === "string") {
-    workshopDay2.textContent = data.settings.day2Time || "일정 미정";
-  }
-
-  replaceWorkshopList(workshopSchedule, workshopScheduleList, data.schedule, (row) => {
-    const item = document.createElement("li");
-    const time = [row.start, row.end].filter(Boolean).join("~");
-    item.textContent = [row.session, time, row.type, row.content].filter(Boolean).join(" · ");
-    return item;
-  });
-
-  replaceWorkshopList(workshopNotices, workshopNoticeList, data.notices, (row) => {
-    const item = document.createElement("li");
-    const title = document.createElement(row.important ? "strong" : "span");
-    title.textContent = [row.date, row.title].filter(Boolean).join(" · ");
-    item.append(title);
-    if (row.content) {
-      const details = document.createElement("p");
-      details.textContent = row.content;
-      item.append(details);
-    }
-    return item;
-  });
+  renderSchedule(data.schedule);
+  renderNotices(data.notices);
 }
 
 function showWorkshopInformationError() {
@@ -263,8 +339,9 @@ function refreshWorkshopInformation() {
     script.remove();
 
     if (data && data.ok && data.surveyReady === true && data.settings && Array.isArray(data.schedule) && Array.isArray(data.notices)) {
+      const firstConnection = !surveyReady;
       surveyReady = true;
-      restoreForm();
+      if (firstConnection) restoreForm();
       renderWorkshopInformation(data);
       workshopInfoStatus.hidden = true;
     } else {
