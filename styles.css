@@ -232,3 +232,13 @@ input::placeholder{color:#a99aaf}
  .choice{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* 실제 화면 검토 후 본문 가독성 보완 */
+.learning-steps p,.support-card p,.timeline-content p{font-size:14px;color:#716676}
+.notice-card p{font-size:14px;color:#706477;line-height:1.9}
+.prep-card strong{font-size:15px}
+.prep-card small{font-size:13px;color:#756a7a}
+.choice{font-size:14px}
+legend,.question>label{font-size:16px}
+.hint{font-size:13px;color:#786b7e}
+@media(max-width:520px){.learning-steps p,.timeline-content p,.notice-card p,.support-card p{font-size:13px;color:#6d6173}.prep-card strong{font-size:14px}.prep-card small{font-size:12px}.choice{font-size:13px}legend,.question>label{font-size:15px}}
